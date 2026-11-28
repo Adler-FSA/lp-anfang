@@ -31,6 +31,13 @@
     │   │   ├── historische-grundlagen.html
     │   │   ├── index.html
     │   │   ├── kapitel-01-recherche.html
+    │   │   ├── kapitel-02-recherche.html
+    │   │   ├── kapitel-03-recherche.html
+    │   │   ├── kapitel-04-recherche.html
+    │   │   ├── kapitel-05-recherche.html
+    │   │   ├── kapitel-06-recherche.html
+    │   │   ├── kapitel-07-recherche.html
+    │   │   ├── kapitel-08-recherche.html
     │   │   ├── kapitel-recherche.html
     │   │   ├── quellenregister.html
     │   │   └── rechtsgrundlagen.html
@@ -82,7 +89,8 @@
     │   │   └── index.html
     │   ├── 11-veroeffentlichung/
     │   │   └── index.html
-    │   └── index.html
+    │   ├── index.html
+    │   └── lesefassung.html
     ├── hoersal/
     │   └── tln-konzept.html
     ├── js/
@@ -2154,4 +2162,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 28.11.2026, 05:55)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 28.11.2026, 14:55)_
