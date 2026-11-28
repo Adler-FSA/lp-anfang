@@ -38,6 +38,7 @@
     │   │   ├── kapitel-06-recherche.html
     │   │   ├── kapitel-07-recherche.html
     │   │   ├── kapitel-08-recherche.html
+    │   │   ├── kapitel-09-recherche.html
     │   │   ├── kapitel-recherche.html
     │   │   ├── quellenregister.html
     │   │   └── rechtsgrundlagen.html
@@ -2162,4 +2163,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 28.11.2026, 14:55)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 28.11.2026, 21:59)_
