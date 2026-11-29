@@ -51,6 +51,10 @@
     │   │   ├── kapitel-19-recherche.html
     │   │   ├── kapitel-20-recherche.html
     │   │   ├── kapitel-21-recherche.html
+    │   │   ├── kapitel-22-recherche.html
+    │   │   ├── kapitel-23-recherche.html
+    │   │   ├── kapitel-24-recherche.html
+    │   │   ├── kapitel-25-recherche.html
     │   │   ├── kapitel-recherche.html
     │   │   ├── quellenregister.html
     │   │   └── rechtsgrundlagen.html
@@ -2175,4 +2179,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 29.11.2026, 11:22)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 29.11.2026, 19:50)_
