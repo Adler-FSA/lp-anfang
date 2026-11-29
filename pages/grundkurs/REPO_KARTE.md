@@ -39,6 +39,18 @@
     │   │   ├── kapitel-07-recherche.html
     │   │   ├── kapitel-08-recherche.html
     │   │   ├── kapitel-09-recherche.html
+    │   │   ├── kapitel-10-recherche.html
+    │   │   ├── kapitel-11-recherche.html
+    │   │   ├── kapitel-12-recherche.html
+    │   │   ├── kapitel-13-recherche.html
+    │   │   ├── kapitel-14-recherche.html
+    │   │   ├── kapitel-15-recherche.html
+    │   │   ├── kapitel-16-recherche.html
+    │   │   ├── kapitel-17-recherche.html
+    │   │   ├── kapitel-18-recherche.html
+    │   │   ├── kapitel-19-recherche.html
+    │   │   ├── kapitel-20-recherche.html
+    │   │   ├── kapitel-21-recherche.html
     │   │   ├── kapitel-recherche.html
     │   │   ├── quellenregister.html
     │   │   └── rechtsgrundlagen.html
@@ -2163,4 +2175,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 29.11.2026, 02:55)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 29.11.2026, 11:22)_
