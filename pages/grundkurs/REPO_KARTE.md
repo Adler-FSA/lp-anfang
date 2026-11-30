@@ -102,12 +102,26 @@
     │   │   ├── kapitel-27.html
     │   │   └── kapitel-28.html
     │   ├── 08-buchabschluss/
+    │   │   ├── autorenportraet.html
+    │   │   ├── danksagung.html
     │   │   ├── index.html
+    │   │   ├── nachwort.html
     │   │   └── schlusswort.html
     │   ├── 09-anhang/
-    │   │   └── index.html
+    │   │   ├── begriffsverzeichnis.html
+    │   │   ├── index.html
+    │   │   ├── literaturverzeichnis.html
+    │   │   ├── quellenanmerkungen-01-07.html
+    │   │   ├── quellenanmerkungen-08-14.html
+    │   │   ├── quellenanmerkungen-15-21.html
+    │   │   ├── quellenanmerkungen-22-28.html
+    │   │   ├── quellenverzeichnis.html
+    │   │   ├── rechte.html
+    │   │   ├── rechtsverzeichnis.html
+    │   │   └── stichwortregister.html
     │   ├── 10-buchproduktion/
-    │   │   └── index.html
+    │   │   ├── index.html
+    │   │   └── qualitaetssicherung.html
     │   ├── 11-veroeffentlichung/
     │   │   └── index.html
     │   ├── index.html
@@ -2183,4 +2197,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 30.11.2026, 01:45)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 30.11.2026, 10:55)_
