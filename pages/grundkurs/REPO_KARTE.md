@@ -55,6 +55,9 @@
     │   │   ├── kapitel-23-recherche.html
     │   │   ├── kapitel-24-recherche.html
     │   │   ├── kapitel-25-recherche.html
+    │   │   ├── kapitel-26-recherche.html
+    │   │   ├── kapitel-27-recherche.html
+    │   │   ├── kapitel-28-recherche.html
     │   │   ├── kapitel-recherche.html
     │   │   ├── quellenregister.html
     │   │   └── rechtsgrundlagen.html
@@ -99,7 +102,8 @@
     │   │   ├── kapitel-27.html
     │   │   └── kapitel-28.html
     │   ├── 08-buchabschluss/
-    │   │   └── index.html
+    │   │   ├── index.html
+    │   │   └── schlusswort.html
     │   ├── 09-anhang/
     │   │   └── index.html
     │   ├── 10-buchproduktion/
@@ -2179,4 +2183,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 29.11.2026, 19:50)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 30.11.2026, 01:45)_
