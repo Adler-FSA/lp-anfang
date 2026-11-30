@@ -120,7 +120,22 @@
     │   │   ├── rechtsverzeichnis.html
     │   │   └── stichwortregister.html
     │   ├── 10-buchproduktion/
+    │   │   ├── vendor/
+    │   │   │   ├── LICENSE-Tinos.txt
+    │   │   │   ├── LICENSE-hyph-de-1996.txt
+    │   │   │   ├── LICENSE-jsPDF.txt
+    │   │   │   ├── Tinos-Bold.ttf
+    │   │   │   ├── Tinos-BoldItalic.ttf
+    │   │   │   ├── Tinos-Italic.ttf
+    │   │   │   ├── Tinos-Regular.ttf
+    │   │   │   ├── hyph-de-1996.pat.txt
+    │   │   │   └── jspdf.umd.min.js
+    │   │   ├── buchsatz-muster.html
+    │   │   ├── buchsatz-pdf.html
+    │   │   ├── buchsatz-pdf.js
+    │   │   ├── buchsatz.html
     │   │   ├── index.html
+    │   │   ├── pdf-speichern.html
     │   │   └── qualitaetssicherung.html
     │   ├── 11-veroeffentlichung/
     │   │   └── index.html
@@ -2197,4 +2212,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 30.11.2026, 10:55)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 30.11.2026, 23:52)_
