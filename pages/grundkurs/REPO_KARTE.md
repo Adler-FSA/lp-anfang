@@ -130,14 +130,22 @@
     │   │   │   ├── Tinos-Regular.ttf
     │   │   │   ├── hyph-de-1996.pat.txt
     │   │   │   └── jspdf.umd.min.js
+    │   │   ├── buchsatz-epub-v1-1.html
+    │   │   ├── buchsatz-epub.html
     │   │   ├── buchsatz-muster.html
     │   │   ├── buchsatz-pdf.html
     │   │   ├── buchsatz-pdf.js
     │   │   ├── buchsatz.html
+    │   │   ├── epub-speichern.html
     │   │   ├── index.html
     │   │   ├── pdf-speichern.html
     │   │   └── qualitaetssicherung.html
     │   ├── 11-veroeffentlichung/
+    │   │   ├── cover/
+    │   │   │   ├── README.md
+    │   │   │   ├── frontcover-original.png
+    │   │   │   ├── gesamtumschlag-entwurf.png
+    │   │   │   └── kindle-cover.jpg
     │   │   └── index.html
     │   ├── index.html
     │   └── lesefassung.html
@@ -2212,4 +2220,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 30.11.2026, 23:52)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 01.12.2026, 13:45)_
