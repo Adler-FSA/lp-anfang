@@ -38,7 +38,7 @@ async function generate(progress){
   book.querySelectorAll('.workshop-only,script,style').forEach(e=>e.remove());
   const units=Array.from(book.children),chapters=units.filter(x=>/^kapitel-\d\d$/.test(x.id)),notes=book.querySelectorAll('[id^="kapitel-"][id*="-anm-"]'),sources=book.querySelectorAll('[id^="quelle-"]');
   const sourceRefs=book.querySelectorAll('.manuscript a[href^="#kapitel-"][href*="-anm-"]');
-  if(chapters.length!==28||book.querySelectorAll('.manuscript').length!==35||book.querySelectorAll('.appendix').length!==10||notes.length!==371||sources.length!==290||sourceRefs.length!==372)throw Error('Satzquelle entspricht nicht dem freigegebenen Bestand: '+[chapters.length,notes.length,sources.length,sourceRefs.length].join('/'));
+  if(chapters.length!==28||book.querySelectorAll('.manuscript').length!==36||book.querySelectorAll('.appendix').length!==10||notes.length!==371||sources.length!==290||sourceRefs.length!==372)throw Error('Satzquelle entspricht nicht dem freigegebenen Bestand: '+[chapters.length,notes.length,sources.length,sourceRefs.length].join('/'));
   const allIds=new Set([...book.querySelectorAll('[id]')].map(e=>e.id));for(const a of book.querySelectorAll('a[href^="#"]'))if(!allIds.has(a.getAttribute('href').slice(1)))throw Error('Fehlendes Quellenziel: '+a.getAttribute('href'));
   const pages=[],anchors=new Map(),ends=new Map(),measureCache=new Map(),glyphCache=new Set(),pending=[];let page=null,y=TOP,col=-1,mode='normal',chapterLabel='',tocSpec=null,shortenPage=0,shortenBy=0,hyphenCount=0,indexExact=0,indexFallback=0,tailAdjusted=0;
   const reg={size:11,leading:15,style:'normal',indent:13.4,align:'justify',gap:1.5};
