@@ -146,7 +146,8 @@
     │   │   │   ├── frontcover-original.png
     │   │   │   ├── gesamtumschlag-entwurf.png
     │   │   │   └── kindle-cover.jpg
-    │   │   └── index.html
+    │   │   ├── index.html
+    │   │   └── kalkulation.html
     │   ├── index.html
     │   └── lesefassung.html
     ├── hoersal/
@@ -2220,4 +2221,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 01.12.2026, 13:45)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 02.12.2026, 12:10)_
