@@ -2196,6 +2196,19 @@
     │   ├── step1-en.html
     │   ├── step2-en.html
     │   └── step3-en.html
+    ├── wenn-die-eigene-souveraenitaet-fremdbestimmt-lebt/
+    │   ├── band-01/
+    │   │   ├── index.html
+    │   │   └── lesefassung.html
+    │   ├── band-02/
+    │   │   ├── index.html
+    │   │   └── lesefassung.html
+    │   ├── band-03/
+    │   │   ├── index.html
+    │   │   └── lesefassung.html
+    │   ├── recherche/
+    │   │   └── index.html
+    │   └── index.html
     ├── README.md
     ├── admin.html
     ├── akademie-rundflug.html
@@ -2221,4 +2234,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 02.12.2026, 12:10)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 03.12.2026, 15:31)_
