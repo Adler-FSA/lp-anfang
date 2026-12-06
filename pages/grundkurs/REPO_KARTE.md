@@ -2234,4 +2234,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 06.12.2026, 05:23)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 06.12.2026, 15:02)_
