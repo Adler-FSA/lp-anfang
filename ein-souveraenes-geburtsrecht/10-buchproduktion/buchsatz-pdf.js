@@ -1,4 +1,4 @@
-/* Buchsatz-PDF 1.3 – lokale Satzengine, Prüfausgabe. */
+/* Buchsatz-PDF 1.5 – lokale Satzengine, Prüfausgabe. */
 (function bookEngine(){
 'use strict';
 const W=432,H=648,mm=72/25.4,INNER=20*mm,OUTER=16*mm,TOP=18*mm,BOTTOM=H-20*mm,BODY=W-INNER-OUTER;
@@ -42,6 +42,7 @@ async function generate(progress){
   if(chapters.length!==28||book.querySelectorAll('.manuscript').length!==36||book.querySelectorAll('.appendix').length!==10||notes.length!==371||sources.length!==290||sourceRefs.length!==372)throw Error('Satzquelle entspricht nicht dem freigegebenen Bestand: '+[chapters.length,notes.length,sources.length,sourceRefs.length].join('/'));
   const allIds=new Set([...book.querySelectorAll('[id]')].map(e=>e.id));for(const a of book.querySelectorAll('a[href^="#"]'))if(!allIds.has(a.getAttribute('href').slice(1)))throw Error('Fehlendes Quellenziel: '+a.getAttribute('href'));
   const illustrations=new Map();
+  if(book.querySelectorAll('.chapter-illustration img').length!==28)throw Error('Satzquelle enthält nicht alle 28 Kapitelillustrationen.');
   for(const u of chapters){
     const img=u.querySelector('.chapter-illustration img');if(!img)continue;
     progress('Kapitelillustration wird geladen: '+u.id);
@@ -290,5 +291,5 @@ async function generate(progress){
   return {blob,pages:pages.length,links:linkCount,notes:notes.length,sources:sources.length,chapters:chapters.length,hyphenCount,indexExact,indexFallback,tailAdjusted};
 }
 let busy=false;
-$('make').addEventListener('click',async()=>{if(busy)return;busy=true;$('make').disabled=true;$('save').hidden=true;$('status').classList.remove('error');try{const result=await generate(s=>{$('status').textContent=s;});const filename='Ein-souveraenes-Geburtsrecht-Innenteil-Pruefausgabe-1.4.pdf';const format=result.pages+' Seiten · 152,4 × 228,6 mm · '+(result.blob.size/1048576).toFixed(2)+' MB';const token=await store(result.blob,{filename,format,created:Date.now()});$('status').textContent='PDF erstellt: '+format+' · '+result.links+' PDF-Verweise. '+result.hyphenCount+' Trennungen; '+result.tailAdjusted+' Kapitelenden verbessert; Register: '+result.indexExact+' Kapitelzuordnungen mit Wortfundstellen, '+result.indexFallback+' mit Kapitelbeginn. Prüfausgabe, keine Druckfreigabe.';$('save').href='./pdf-speichern.html?token='+encodeURIComponent(token);$('save').hidden=false;}catch(e){console.error(e);$('status').textContent='PDF konnte nicht erstellt werden: '+(e.message||String(e));$('status').classList.add('error');}finally{busy=false;$('make').disabled=false;}});
+$('make').addEventListener('click',async()=>{if(busy)return;busy=true;$('make').disabled=true;$('save').hidden=true;$('status').classList.remove('error');try{const result=await generate(s=>{$('status').textContent=s;});const filename='Ein-souveraenes-Geburtsrecht-Innenteil-Pruefausgabe-1.5.pdf';const format=result.pages+' Seiten · 152,4 × 228,6 mm · '+(result.blob.size/1048576).toFixed(2)+' MB';const token=await store(result.blob,{filename,format,created:Date.now()});$('status').textContent='PDF erstellt: '+format+' · '+result.links+' PDF-Verweise. '+result.hyphenCount+' Trennungen; '+result.tailAdjusted+' Kapitelenden verbessert; Register: '+result.indexExact+' Kapitelzuordnungen mit Wortfundstellen, '+result.indexFallback+' mit Kapitelbeginn. Prüfausgabe, keine Druckfreigabe.';$('save').href='./pdf-speichern.html?token='+encodeURIComponent(token);$('save').hidden=false;}catch(e){console.error(e);$('status').textContent='PDF konnte nicht erstellt werden: '+(e.message||String(e));$('status').classList.add('error');}finally{busy=false;$('make').disabled=false;}});
 })();
