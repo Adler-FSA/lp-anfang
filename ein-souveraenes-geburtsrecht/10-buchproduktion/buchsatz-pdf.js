@@ -1,4 +1,4 @@
-/* Buchsatz-PDF 1.2 – lokale Satzengine, Prüfausgabe. */
+/* Buchsatz-PDF 1.3 – lokale Satzengine, Prüfausgabe. */
 (function bookEngine(){
 'use strict';
 const W=432,H=648,mm=72/25.4,INNER=20*mm,OUTER=16*mm,TOP=18*mm,BOTTOM=H-20*mm,BODY=W-INNER-OUTER;
@@ -48,9 +48,11 @@ async function generate(progress){
     const response=await fetch(url);if(!response.ok)throw Error('Illustration fehlt: '+u.id);
     const bitmap=await createImageBitmap(await response.blob());
     const canvas=document.createElement('canvas');
-    const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
-    canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
-    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+    // 300 dpi at the actual printed image dimensions, preserving aspect ratio.
+    const printScale=Math.min(BODY/bitmap.width,(BOTTOM-TOP)/bitmap.height);
+    const scale=Math.max(1,printScale*300/72);
+    canvas.width=Math.ceil(bitmap.width*scale);canvas.height=Math.ceil(bitmap.height*scale);
+    const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
     for(let i=0;i<pixels.data.length;i+=4){const g=Math.round(.299*pixels.data[i]+.587*pixels.data[i+1]+.114*pixels.data[i+2]);pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=g;}
     ctx.putImageData(pixels,0,0);
@@ -287,5 +289,5 @@ async function generate(progress){
   return {blob,pages:pages.length,links:linkCount,notes:notes.length,sources:sources.length,chapters:chapters.length,hyphenCount,indexExact,indexFallback,tailAdjusted};
 }
 let busy=false;
-$('make').addEventListener('click',async()=>{if(busy)return;busy=true;$('make').disabled=true;$('save').hidden=true;$('status').classList.remove('error');try{const result=await generate(s=>{$('status').textContent=s;});const filename='Ein-souveraenes-Geburtsrecht-Innenteil-Pruefausgabe-1.2.pdf';const format=result.pages+' Seiten · 152,4 × 228,6 mm · '+(result.blob.size/1048576).toFixed(2)+' MB';const token=await store(result.blob,{filename,format,created:Date.now()});$('status').textContent='PDF erstellt: '+format+' · '+result.links+' PDF-Verweise. '+result.hyphenCount+' Trennungen; '+result.tailAdjusted+' Kapitelenden verbessert; Register: '+result.indexExact+' Kapitelzuordnungen mit Wortfundstellen, '+result.indexFallback+' mit Kapitelbeginn. Prüfausgabe, keine Druckfreigabe.';$('save').href='./pdf-speichern.html?token='+encodeURIComponent(token);$('save').hidden=false;}catch(e){console.error(e);$('status').textContent='PDF konnte nicht erstellt werden: '+(e.message||String(e));$('status').classList.add('error');}finally{busy=false;$('make').disabled=false;}});
+$('make').addEventListener('click',async()=>{if(busy)return;busy=true;$('make').disabled=true;$('save').hidden=true;$('status').classList.remove('error');try{const result=await generate(s=>{$('status').textContent=s;});const filename='Ein-souveraenes-Geburtsrecht-Innenteil-Pruefausgabe-1.3.pdf';const format=result.pages+' Seiten · 152,4 × 228,6 mm · '+(result.blob.size/1048576).toFixed(2)+' MB';const token=await store(result.blob,{filename,format,created:Date.now()});$('status').textContent='PDF erstellt: '+format+' · '+result.links+' PDF-Verweise. '+result.hyphenCount+' Trennungen; '+result.tailAdjusted+' Kapitelenden verbessert; Register: '+result.indexExact+' Kapitelzuordnungen mit Wortfundstellen, '+result.indexFallback+' mit Kapitelbeginn. Prüfausgabe, keine Druckfreigabe.';$('save').href='./pdf-speichern.html?token='+encodeURIComponent(token);$('save').hidden=false;}catch(e){console.error(e);$('status').textContent='PDF konnte nicht erstellt werden: '+(e.message||String(e));$('status').classList.add('error');}finally{busy=false;$('make').disabled=false;}});
 })();
