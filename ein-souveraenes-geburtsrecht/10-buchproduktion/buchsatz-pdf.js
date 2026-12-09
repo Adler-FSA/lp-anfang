@@ -22,6 +22,7 @@ function buildHyphenator(raw){
     if(cache.size<40000)cache.set(lower,points);return points;
   };
 }
+function applyImprint(book,kind){const street=document.getElementById('imprint-street').value.trim(),city=document.getElementById('imprint-city').value.trim();if(!street||!city)throw Error('Bitte Straße, Hausnummer, Postleitzahl und Ort eingeben.');const u=book.querySelector('#impressum');if(!u)throw Error('Impressum fehlt.');const d=u.ownerDocument;u.replaceChildren();const add=(tag,t)=>{const n=d.createElement(tag);n.textContent=t;u.appendChild(n);};add('h1','Impressum');for(const t of ['Ein souveränes Geburtsrecht','Was uns von Geburt an zusteht, was unsere Freiheit heute begrenzt und wie wir unsere Selbstbestimmung zurückgewinnen.','© Michael Rau · 1. Auflage 2026','Autor und Herausgeber im Selbstverlag: Michael Rau',street,city+', Deutschland','Kontakt: rau@gmx.eu','Veröffentlichung und Vertrieb: Amazon Kindle Direct Publishing (KDP) · Independently published'])add('p',t);if(kind==='print'){const edition=document.getElementById('imprint-edition').value;const isbn=edition==='Taschenbuch'?'979-8-1504-7452-9':document.getElementById('imprint-isbn').value.trim();if(edition==='Hardcover'&&!/^97[89][0-9]{10}$/.test(isbn.replace(/[- ]/g,'')))throw Error('Bitte die Hardcover-ISBN eingeben.');add('p','ISBN '+edition+': '+isbn);add('p','Druck und Herstellung: Print-on-Demand über Amazon KDP. Angaben zur ausführenden Druckerei siehe letzte Buchseite.');}for(const t of ['Alle Rechte vorbehalten. Jede Verwertung außerhalb der gesetzlich zulässigen Grenzen des Urheberrechts bedarf der vorherigen Zustimmung des Rechteinhabers.','Bei der Recherche, sprachlichen Ausarbeitung, redaktionellen Bearbeitung und Erstellung der Illustrationen kamen Werkzeuge künstlicher Intelligenz zum Einsatz. Die inhaltliche und redaktionelle Verantwortung trägt der Autor.','Dieses Werk dient der allgemeinen Bildung, Information und philosophischen Auseinandersetzung mit gesellschaftlichen, historischen und rechtlichen Zusammenhängen. Es ersetzt keine individuelle Rechts-, Steuer- oder Finanzberatung.'])add('p',t);}
 async function generate(progress){
   if(!window.jspdf?.jsPDF)throw Error('Lokale PDF-Bibliothek fehlt.');
   const doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'pt',format:[W,H],compress:true,putOnlyUsedFonts:true,precision:3});
@@ -34,7 +35,7 @@ async function generate(progress){
   doc.setProperties({title:'Ein souveränes Geburtsrecht',author:'Michael Rau',subject:'Buchsatz – Prüfausgabe',creator:'Buchwerkstatt'});
   const r=await fetch('./buchsatz.html',{cache:'no-cache'});if(!r.ok)throw Error('Satzquelle nicht erreichbar.');
   const html=new DOMParser().parseFromString(await r.text(),'text/html'),book=html.querySelector('main.book');
-  if(!book)throw Error('Satzquelle fehlt.');
+  if(!book)throw Error('Satzquelle fehlt.');applyImprint(book,'print');
   book.querySelectorAll('.workshop-only,script,style').forEach(e=>e.remove());
   const units=Array.from(book.children),chapters=units.filter(x=>/^kapitel-\d\d$/.test(x.id)),notes=book.querySelectorAll('[id^="kapitel-"][id*="-anm-"]'),sources=book.querySelectorAll('[id^="quelle-"]');
   const sourceRefs=book.querySelectorAll('.manuscript a[href^="#kapitel-"][href*="-anm-"]');
@@ -257,7 +258,7 @@ async function generate(progress){
     if(u.classList.contains('part')||u.classList.contains('titlepage')||u.classList.contains('halftitle'))centered(u);
     else if(u.id==='inhaltsverzeichnis')reserveTOC(u);
     else if(u.id==='stichwortregister')index(u);
-    else if(u.id==='impressum'){pageStart(u.id,'display');y=BOTTOM-105;walk(u,{...app,leading:13});}
+    else if(u.id==='impressum'){pageStart(u.id,'display');y=TOP+18;const imprintPage=page.n;walk(u,{...app,leading:13});if(page.n!==imprintPage)throw Error('Impressum passt nicht auf Seite 4.');}
     else{
       const base=u.classList.contains('appendix')?app:reg,opts={urls:u.classList.contains('appendix')&&!u.classList.contains('source-register')};
       if(/^kapitel-\d\d$/.test(u.id)){
@@ -289,5 +290,5 @@ async function generate(progress){
   return {blob,pages:pages.length,links:linkCount,notes:notes.length,sources:sources.length,chapters:chapters.length,hyphenCount,indexExact,indexFallback,tailAdjusted};
 }
 let busy=false;
-$('make').addEventListener('click',async()=>{if(busy)return;busy=true;$('make').disabled=true;$('save').hidden=true;$('status').classList.remove('error');try{const result=await generate(s=>{$('status').textContent=s;});const filename='Ein-souveraenes-Geburtsrecht-Innenteil-Pruefausgabe-1.3.pdf';const format=result.pages+' Seiten · 152,4 × 228,6 mm · '+(result.blob.size/1048576).toFixed(2)+' MB';const token=await store(result.blob,{filename,format,created:Date.now()});$('status').textContent='PDF erstellt: '+format+' · '+result.links+' PDF-Verweise. '+result.hyphenCount+' Trennungen; '+result.tailAdjusted+' Kapitelenden verbessert; Register: '+result.indexExact+' Kapitelzuordnungen mit Wortfundstellen, '+result.indexFallback+' mit Kapitelbeginn. Prüfausgabe, keine Druckfreigabe.';$('save').href='./pdf-speichern.html?token='+encodeURIComponent(token);$('save').hidden=false;}catch(e){console.error(e);$('status').textContent='PDF konnte nicht erstellt werden: '+(e.message||String(e));$('status').classList.add('error');}finally{busy=false;$('make').disabled=false;}});
+$('make').addEventListener('click',async()=>{if(busy)return;busy=true;$('make').disabled=true;$('save').hidden=true;$('status').classList.remove('error');try{const result=await generate(s=>{$('status').textContent=s;});const filename='Ein-souveraenes-Geburtsrecht-Innenteil-Pruefausgabe-1.4.pdf';const format=result.pages+' Seiten · 152,4 × 228,6 mm · '+(result.blob.size/1048576).toFixed(2)+' MB';const token=await store(result.blob,{filename,format,created:Date.now()});$('status').textContent='PDF erstellt: '+format+' · '+result.links+' PDF-Verweise. '+result.hyphenCount+' Trennungen; '+result.tailAdjusted+' Kapitelenden verbessert; Register: '+result.indexExact+' Kapitelzuordnungen mit Wortfundstellen, '+result.indexFallback+' mit Kapitelbeginn. Prüfausgabe, keine Druckfreigabe.';$('save').href='./pdf-speichern.html?token='+encodeURIComponent(token);$('save').hidden=false;}catch(e){console.error(e);$('status').textContent='PDF konnte nicht erstellt werden: '+(e.message||String(e));$('status').classList.add('error');}finally{busy=false;$('make').disabled=false;}});
 })();
