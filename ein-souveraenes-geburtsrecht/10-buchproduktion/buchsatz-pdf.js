@@ -1,4 +1,4 @@
-/* Buchsatz-PDF 1.1 – lokale Satzengine, Prüfausgabe. */
+/* Buchsatz-PDF 1.2 – lokale Satzengine, Prüfausgabe. */
 (function bookEngine(){
 'use strict';
 const W=432,H=648,mm=72/25.4,INNER=20*mm,OUTER=16*mm,TOP=18*mm,BOTTOM=H-20*mm,BODY=W-INNER-OUTER;
@@ -40,6 +40,23 @@ async function generate(progress){
   const sourceRefs=book.querySelectorAll('.manuscript a[href^="#kapitel-"][href*="-anm-"]');
   if(chapters.length!==28||book.querySelectorAll('.manuscript').length!==36||book.querySelectorAll('.appendix').length!==10||notes.length!==371||sources.length!==290||sourceRefs.length!==372)throw Error('Satzquelle entspricht nicht dem freigegebenen Bestand: '+[chapters.length,notes.length,sources.length,sourceRefs.length].join('/'));
   const allIds=new Set([...book.querySelectorAll('[id]')].map(e=>e.id));for(const a of book.querySelectorAll('a[href^="#"]'))if(!allIds.has(a.getAttribute('href').slice(1)))throw Error('Fehlendes Quellenziel: '+a.getAttribute('href'));
+  const illustrations=new Map();
+  for(const u of chapters){
+    const img=u.querySelector('.chapter-illustration img');if(!img)continue;
+    progress('Kapitelillustration wird geladen: '+u.id);
+    const url=new URL(img.getAttribute('src'),new URL('./buchsatz.html',location.href));
+    const response=await fetch(url);if(!response.ok)throw Error('Illustration fehlt: '+u.id);
+    const bitmap=await createImageBitmap(await response.blob());
+    const canvas=document.createElement('canvas');
+    const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+    canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+    for(let i=0;i<pixels.data.length;i+=4){const g=Math.round(.299*pixels.data[i]+.587*pixels.data[i+1]+.114*pixels.data[i+2]);pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=g;}
+    ctx.putImageData(pixels,0,0);
+    illustrations.set(u.id,{data:canvas.toDataURL('image/jpeg',.95),w:canvas.width,h:canvas.height});
+    img.closest('figure').remove();canvas.width=canvas.height=1;
+  }
   const pages=[],anchors=new Map(),ends=new Map(),measureCache=new Map(),glyphCache=new Set(),pending=[];let page=null,y=TOP,col=-1,mode='normal',chapterLabel='',tocSpec=null,shortenPage=0,shortenBy=0,hyphenCount=0,indexExact=0,indexFallback=0,tailAdjusted=0;
   const reg={size:11,leading:15,style:'normal',indent:13.4,align:'justify',gap:1.5};
   const app={size:10,leading:13,style:'normal',indent:0,align:'left',gap:2};
@@ -241,7 +258,11 @@ async function generate(progress){
     else if(u.id==='impressum'){pageStart(u.id,'display');y=BOTTOM-105;walk(u,{...app,leading:13});}
     else{
       const base=u.classList.contains('appendix')?app:reg,opts={urls:u.classList.contains('appendix')&&!u.classList.contains('source-register')};
-      if(/^kapitel-\d\d$/.test(u.id))chapter(u,base,opts);
+      if(/^kapitel-\d\d$/.test(u.id)){
+        const image=illustrations.get(u.id);
+        if(image){if((pages.length+1)%2===1)newPage('blank');newPage('illustration');page.image=image;}
+        chapter(u,base,opts);
+      }
       else{pageStart(u.id);for(const e of u.children)walk(e,base,opts);}
     }
     if(i%2===0)await pause();
@@ -253,6 +274,7 @@ async function generate(progress){
   for(const a of book.querySelectorAll('a[href^="#"]')){const id=a.getAttribute('href').slice(1);if(!anchors.has(id))throw Error('Nicht gesetztes Sprungziel: '+id);}
   progress('PDF wird aufgebaut – '+pages.length+' Seiten …');
   let linkCount=0;for(let i=0;i<pages.length;i++){page=pages[i];if(i)doc.addPage([W,H],'portrait');doc.setTextColor(0,0,0);
+    if(page.image){const a=page.image,k=Math.min(BODY/a.w,(BOTTOM-TOP)/a.h);doc.addImage(a.data,'JPEG',xbase()+(BODY-a.w*k)/2,TOP+(BOTTOM-TOP-a.h*k)/2,a.w*k,a.h*k);}
     if(page.kind==='text'){const fol={size:9,style:'normal'};const num=String(page.n);opText(num,page.n%2?W-OUTER-measure(num,fol):OUTER,H-10*mm,fol);if(i>0&&page.n%2===0){const h={size:8,style:'normal'};opText('Ein souveränes Geburtsrecht',OUTER,10*mm,h);}}
     for(const o of page.ops){if(o.rule){doc.setDrawColor(140);doc.setLineWidth(.3);doc.line(o.x1,o.y,o.x2,o.y);continue;}
       doc.setFont('Tinos',o.style);doc.setFontSize(o.size);doc.text(o.t,o.x,o.y,{baseline:'alphabetic'});
@@ -265,5 +287,5 @@ async function generate(progress){
   return {blob,pages:pages.length,links:linkCount,notes:notes.length,sources:sources.length,chapters:chapters.length,hyphenCount,indexExact,indexFallback,tailAdjusted};
 }
 let busy=false;
-$('make').addEventListener('click',async()=>{if(busy)return;busy=true;$('make').disabled=true;$('save').hidden=true;$('status').classList.remove('error');try{const result=await generate(s=>{$('status').textContent=s;});const filename='Ein-souveraenes-Geburtsrecht-Innenteil-Pruefausgabe-1.1.pdf';const format=result.pages+' Seiten · 152,4 × 228,6 mm · '+(result.blob.size/1048576).toFixed(2)+' MB';const token=await store(result.blob,{filename,format,created:Date.now()});$('status').textContent='PDF erstellt: '+format+' · '+result.links+' PDF-Verweise. '+result.hyphenCount+' Trennungen; '+result.tailAdjusted+' Kapitelenden verbessert; Register: '+result.indexExact+' Kapitelzuordnungen mit Wortfundstellen, '+result.indexFallback+' mit Kapitelbeginn. Prüfausgabe, keine Druckfreigabe.';$('save').href='./pdf-speichern.html?token='+encodeURIComponent(token);$('save').hidden=false;}catch(e){console.error(e);$('status').textContent='PDF konnte nicht erstellt werden: '+(e.message||String(e));$('status').classList.add('error');}finally{busy=false;$('make').disabled=false;}});
+$('make').addEventListener('click',async()=>{if(busy)return;busy=true;$('make').disabled=true;$('save').hidden=true;$('status').classList.remove('error');try{const result=await generate(s=>{$('status').textContent=s;});const filename='Ein-souveraenes-Geburtsrecht-Innenteil-Pruefausgabe-1.2.pdf';const format=result.pages+' Seiten · 152,4 × 228,6 mm · '+(result.blob.size/1048576).toFixed(2)+' MB';const token=await store(result.blob,{filename,format,created:Date.now()});$('status').textContent='PDF erstellt: '+format+' · '+result.links+' PDF-Verweise. '+result.hyphenCount+' Trennungen; '+result.tailAdjusted+' Kapitelenden verbessert; Register: '+result.indexExact+' Kapitelzuordnungen mit Wortfundstellen, '+result.indexFallback+' mit Kapitelbeginn. Prüfausgabe, keine Druckfreigabe.';$('save').href='./pdf-speichern.html?token='+encodeURIComponent(token);$('save').hidden=false;}catch(e){console.error(e);$('status').textContent='PDF konnte nicht erstellt werden: '+(e.message||String(e));$('status').classList.add('error');}finally{busy=false;$('make').disabled=false;}});
 })();
