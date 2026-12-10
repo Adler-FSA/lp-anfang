@@ -148,6 +148,37 @@
     │   │   │   └── kindle-cover.jpg
     │   │   ├── index.html
     │   │   └── kalkulation.html
+    │   ├── assets/
+    │   │   └── illustrationen/
+    │   │       ├── README.md
+    │   │       ├── kapitel-01.png
+    │   │       ├── kapitel-02.png
+    │   │       ├── kapitel-03.png
+    │   │       ├── kapitel-04.png
+    │   │       ├── kapitel-05.png
+    │   │       ├── kapitel-06.png
+    │   │       ├── kapitel-07.png
+    │   │       ├── kapitel-08.png
+    │   │       ├── kapitel-09.png
+    │   │       ├── kapitel-10.png
+    │   │       ├── kapitel-11.png
+    │   │       ├── kapitel-12.png
+    │   │       ├── kapitel-13.png
+    │   │       ├── kapitel-14.png
+    │   │       ├── kapitel-15.png
+    │   │       ├── kapitel-16.png
+    │   │       ├── kapitel-17.png
+    │   │       ├── kapitel-18.png
+    │   │       ├── kapitel-19.png
+    │   │       ├── kapitel-20.png
+    │   │       ├── kapitel-21.png
+    │   │       ├── kapitel-22.png
+    │   │       ├── kapitel-23.png
+    │   │       ├── kapitel-24.png
+    │   │       ├── kapitel-25.png
+    │   │       ├── kapitel-26.png
+    │   │       ├── kapitel-27.png
+    │   │       └── kapitel-28.png
     │   ├── index.html
     │   └── lesefassung.html
     ├── hoersal/
@@ -2225,6 +2256,13 @@
     ├── grundkurs.html
     ├── hoersaal.html
     ├── index.html
+    ├── kapitel-01.png
+    ├── kapitel-02.png
+    ├── kapitel-03.png
+    ├── kapitel-04.png
+    ├── kapitel-05.png
+    ├── kapitel-06.png
+    ├── kapitel-07.png
     ├── krypto-en.html
     ├── krypto-test.html
     ├── krypto.html
@@ -2234,4 +2272,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 09.12.2026, 14:05)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 10.12.2026, 05:26)_
