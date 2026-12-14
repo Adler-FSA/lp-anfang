@@ -102,7 +102,7 @@ function sampleLines(ctx,text,maxWidth){
  if(line)lines.push(line);return lines;
 }
 function sampleFont(ctx,size,family,weight="400"){ctx.font=weight+" "+size+"px "+family}
-function sampleLayout(ctx,t,width,height,portrait){
+function sampleLayout(ctx,t,width,height,portrait,withQr=false){
  const serif="Georgia, 'Times New Roman', serif",sans="Arial, Helvetica, sans-serif";
  for(let scale=1;scale>=.58;scale-=.025){
   const blocks=[];
@@ -115,12 +115,33 @@ function sampleLayout(ctx,t,width,height,portrait){
   add(t.q,portrait?58:58,serif,"400","#e6cb92",1.16,portrait?18:28);
   t.p.forEach(p=>add(p,portrait?35:34,sans,"400","#f2ecdf",portrait?1.38:1.45,portrait?12:21));
   if(t.book)add(t.book,portrait?30:30,sans,"700","#e6cb92",1.2,portrait?6:8);
-  add(t.caption,portrait?34:32,serif,"400","#e6cb92",1.25,portrait?10:20);
-  add(dict[lang].invitation,portrait?26:26,sans,"700","#e6cb92",1.25,0);
+  if(!withQr){add(t.caption,portrait?34:32,serif,"400","#e6cb92",1.25,portrait?10:20);add(dict[lang].invitation,portrait?26:26,sans,"700","#e6cb92",1.25,0)}
   const total=blocks.reduce((sum,b)=>sum+b.lines.length*b.leading+b.gap,0);
   if(total<=height)return {blocks,total};
  }
  throw new Error("Campaign text cannot fit");
+}
+/* QR-Matrix erzeugt mit dem lokalen qrcode-local.js aus dem Visitenkarten-Generator (Kazuhiko Arase, MIT).
+   Fester Ziel-Link der freigegebenen Landingpage; Fehlerkorrektur Q, vier Module Schutzrand. */
+const AMAZON_QR_TARGET="https://amzn.eu/d/04SkmUGX";
+const AMAZON_QR_MATRIX=["11111110101001000110001111111","10000010100110011000001000001","10111010101000100011001011101","10111010110011101010101011101","10111010110101011011001011101","10000010001111100101101000001","11111110101010101010101111111","00000000110011111111100000000","01101011001001110011101011111","11011000000001100011011000101","10011111101001010100100101011","01100000100101000101011111010","11001010110001111111101101000","01100101100110000000111100011","11010110101010010100010100101","00011001100111101001000100010","10110111100101110000011001011","00010100110101110001100001011","10000011001100000100010100111","01000000100010010100101101011","10011011101000101100111111000","00000000101010100101100010011","11111110101000100011101010111","10000010000000011110100010001","10111010111101101010111111010","10111010010011011110110010000","10111010110100011001000110101","10000010111001001111000100010","11111110000001110101111011111"];
+function qrBlockSize(portrait){return (AMAZON_QR_MATRIX.length+8)*(portrait?5:6)}
+function drawAmazonQr(ctx,x,y,portrait){
+ const m=AMAZON_QR_MATRIX,quiet=4,step=portrait?5:6,size=(m.length+quiet*2)*step;
+ x=Math.round(x);y=Math.round(y);ctx.save();ctx.imageSmoothingEnabled=false;
+ ctx.fillStyle="#fff";ctx.fillRect(x,y,size,size);
+ ctx.fillStyle="#000";for(let r=0;r<m.length;r++)for(let c=0;c<m.length;c++)if(m[r][c]==="1")ctx.fillRect(x+(c+quiet)*step,y+(r+quiet)*step,step,step);
+ ctx.restore();return size;
+}
+function drawQrFooter(ctx,t,textBox,portrait,qrSize){
+ const y=textBox.y+textBox.h-qrSize,x=textBox.x+textBox.w-qrSize,gap=28,textWidth=x-gap-textBox.x;
+ const serif="Georgia, 'Times New Roman', serif",sans="Arial, Helvetica, sans-serif";
+ const items=[{text:t.caption,size:portrait?34:32,family:serif,weight:"400",lead:1.24,gap:12},{text:dict[lang].invitation,size:28,family:sans,weight:"700",lead:1.25,gap:0}];
+ let height=0;
+ for(const item of items){sampleFont(ctx,item.size,item.family,item.weight);item.lines=sampleLines(ctx,item.text,textWidth);item.leading=Math.ceil(item.size*item.lead);height+=item.leading*item.lines.length+item.gap}
+ let ty=y+(qrSize-height)/2;
+ ctx.fillStyle="#e6cb92";for(const item of items){sampleFont(ctx,item.size,item.family,item.weight);for(const line of item.lines){ctx.fillText(line,textBox.x,ty);ty+=item.leading}ty+=item.gap}
+ drawAmazonQr(ctx,x,y,portrait);
 }
 function renderSample(){
  const d=dict[lang],panel=$("campaign-sample");sampleClear();
@@ -141,14 +162,15 @@ function renderSample(){
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(image,ix,iy,iw,ih);
   ctx.strokeStyle="#b7975e99";ctx.lineWidth=1.5;ctx.strokeRect(ix,iy,iw,ih);
   const textBox=portrait?{x:100,y:950,w:1240,h:790}:{x:900,y:84,w:820,h:1032};
-  const t=campaigns[active][lang],layout=sampleLayout(ctx,t,textBox.w,textBox.h,portrait);
-  let y=portrait?textBox.y:textBox.y+(textBox.h-layout.total)/2;
+  const t=campaigns[active][lang],withQr=campaigns[active].n==="01",qrSize=withQr?qrBlockSize(portrait):0,bodyHeight=textBox.h-(withQr?qrSize+24:0),layout=sampleLayout(ctx,t,textBox.w,bodyHeight,portrait,withQr);
+  let y=portrait?textBox.y:textBox.y+(bodyHeight-layout.total)/2;
   ctx.textBaseline="top";
   for(const b of layout.blocks){
    sampleFont(ctx,b.size,b.family,b.weight);ctx.fillStyle=b.color;
    for(const line of b.lines){ctx.fillText(line,textBox.x,y);y+=b.leading}
    y+=b.gap;
   }
+  if(withQr)drawQrFooter(ctx,t,textBox,portrait,qrSize);
   ctx.strokeStyle="#b7975e66";ctx.lineWidth=1.5;
   ctx.beginPath();if(portrait){ctx.moveTo(100,925);ctx.lineTo(w-100,925)}else{ctx.moveTo(864,110);ctx.lineTo(864,h-110)}ctx.stroke();
   const setBlob=blob=>{if(revision!==sampleRevision)return;if(!blob||!blob.size){sampleStatus.textContent=d.sampleError;return}sampleBlob=blob;sampleDownload.disabled=transferBusy;sampleStatus.textContent=d.sampleReady};
