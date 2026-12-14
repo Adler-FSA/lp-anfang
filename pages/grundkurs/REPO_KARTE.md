@@ -8,9 +8,16 @@
     │   ├── slideshow.html
     │   └── video.html
     ├── buchmarketing/
+    │   ├── reels/
+    │   │   ├── freiheit-beginnt-mit-dir.jpg
+    │   │   ├── freiheit-beginnt-mit-dir.mp4
+    │   │   ├── souveraenitaet-beginnt-mit-wissen.jpg
+    │   │   └── souveraenitaet-beginnt-mit-wissen.mp4
+    │   ├── bild-speichern.html
     │   ├── cover.png
     │   ├── index.html
-    │   └── kampagnen.html
+    │   ├── kampagnen.html
+    │   └── qrcode-local.js
     ├── die-reise-einer-vision/
     │   └── index.html
     ├── docs/
@@ -2278,4 +2285,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 14.12.2026, 00:36)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 14.12.2026, 15:11)_
