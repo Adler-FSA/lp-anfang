@@ -11,6 +11,8 @@
     │   ├── cover.png
     │   ├── index.html
     │   └── kampagnen.html
+    ├── die-reise-einer-vision/
+    │   └── index.html
     ├── docs/
     │   └── systemanalyse/
     │       ├── ANWENDUNGEN.md
@@ -2276,4 +2278,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 13.12.2026, 08:58)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 14.12.2026, 00:36)_
