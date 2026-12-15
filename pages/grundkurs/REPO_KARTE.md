@@ -11,6 +11,14 @@
     │   ├── reels/
     │   │   ├── freiheit-beginnt-mit-dir.jpg
     │   │   ├── freiheit-beginnt-mit-dir.mp4
+    │   │   ├── kapitel-01-das-recht-mensch-zu-sein.jpg
+    │   │   ├── kapitel-01-das-recht-mensch-zu-sein.mp4
+    │   │   ├── kapitel-02-frei-geboren.jpg
+    │   │   ├── kapitel-02-frei-geboren.mp4
+    │   │   ├── kapitel-03-das-naturrecht.jpg
+    │   │   ├── kapitel-03-das-naturrecht.mp4
+    │   │   ├── kapitel-04-menschenrechte.jpg
+    │   │   ├── kapitel-04-menschenrechte.mp4
     │   │   ├── souveraenitaet-beginnt-mit-wissen.jpg
     │   │   └── souveraenitaet-beginnt-mit-wissen.mp4
     │   ├── bild-speichern.html
@@ -2285,4 +2293,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 14.12.2026, 15:11)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 15.12.2026, 12:25)_
