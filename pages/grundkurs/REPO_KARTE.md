@@ -25,7 +25,8 @@
     │   ├── cover.png
     │   ├── index.html
     │   ├── kampagnen.html
-    │   └── qrcode-local.js
+    │   ├── qrcode-local.js
+    │   └── seo-werkstatt.html
     ├── die-reise-einer-vision/
     │   └── index.html
     ├── docs/
@@ -2293,4 +2294,4 @@
     ├── test.html
     └── zoom-uebersicht.html
 
-_(Automatisch aktualisiert über GitHub Actions – letzter Build: 15.12.2026, 12:25)_
+_(Automatisch aktualisiert über GitHub Actions – letzter Build: 16.12.2026, 06:17)_
